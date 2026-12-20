@@ -9,7 +9,8 @@ test("Login Revision Test", async ({ browser }) => {
   const LoginButton = page.locator("input[id='login']");
   const CardTitles = page.locator(".card-body b");
   const Products = page.locator(".card-body");
-  const Productname = "iphone 13 pro";
+  const cartButton = page.locator("[routerlink *= 'cart']");
+  const Productname = "IPHONE 13 PRO";
   await page.goto("https://rahulshettyacademy.com/client/#/auth/login");
   await page.pause();
   await Useremail.fill("ushanloshitha@gmail.com");
@@ -18,15 +19,24 @@ test("Login Revision Test", async ({ browser }) => {
 
   // console.log(await CardTitles.nth(0).textContent());
   await page.waitForLoadState("networkidle");
+  await CardTitles.first().waitFor();
   console.log(await CardTitles.allTextContents());
   const Productcount = await Products.count();
   console.log(Productcount);
 
   for (let i = 0; i < Productcount; ++i) {
     if ((await Products.nth(i).locator("b").textContent()) === Productname) {
-      // console.log("Your Desired Product is right");
+      // console.log("Your, Desired Product is right");
       await Products.nth(i).locator("text=Add To Cart").click();
       break;
     }
   }
+
+  await cartButton.click();
+  await page.locator("div li").first().waitFor();
+  const boolcardaddedProduct = await page
+    .locator("h3:has-text(Productname)")
+    .isVisible();
+
+  expect(boolcardaddedProduct).toBeTruthy;
 });
