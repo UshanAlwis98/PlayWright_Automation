@@ -26,7 +26,7 @@ test("Login Revision Test", async ({ browser }) => {
 
   for (let i = 0; i < Productcount; ++i) {
     if ((await Products.nth(i).locator("b").textContent()) === Productname) {
-      // console.log("Your, Desired Product is right");
+      // console.log("Your, Desired Product is right ok");
       await Products.nth(i).locator("text=Add To Cart").click();
       break;
     }
